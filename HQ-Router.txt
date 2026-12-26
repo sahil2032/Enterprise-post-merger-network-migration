@@ -1,0 +1,41 @@
+! HQ-Router - sanitized Packet Tracer configuration reference
+! WAN: 203.0.113.1/30
+! HQ HR VLAN 10: 192.168.10.0/24
+! HQ Engineering VLAN 20: 192.168.20.0/24
+!
+enable
+configure terminal
+hostname HQ-Router
+!
+interface GigabitEthernet0/0
+ description Trunk to HQ-SW1
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/0.10
+ description HQ-HR VLAN 10 gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description HQ-Engineering VLAN 20 gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description WAN to ISP-Router G0/0
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+!
+end
+write memory
+!
+! Verification:
+! show ip interface brief
+! show ip route
+! ping 203.0.113.2
+!
+! Note: No IPsec configuration is included. The Packet Tracer IOS image
+! used in this lab did not expose ISAKMP/IPsec configuration commands.

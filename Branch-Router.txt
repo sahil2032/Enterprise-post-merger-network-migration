@@ -1,0 +1,49 @@
+! Branch-Router - sanitized Packet Tracer configuration reference
+! WAN: 198.51.100.2/30
+! Branch HR VLAN 10: 192.168.30.0/24
+! Branch Engineering VLAN 20: 192.168.40.0/24
+!
+enable
+configure terminal
+hostname Branch-Router
+!
+interface GigabitEthernet0/0
+ description Trunk to Branch-SW1
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/0.10
+ description Branch-HR VLAN 10 gateway
+ encapsulation dot1Q 10
+ ip address 192.168.30.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ description Branch-Engineering VLAN 20 gateway
+ encapsulation dot1Q 20
+ ip address 192.168.40.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ description WAN to ISP-Router G0/1
+ ip address 198.51.100.2 255.255.255.252
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 198.51.100.1
+!
+! Security policy: block HQ Engineering from reaching Branch HR.
+ip access-list extended MERGER-SECURITY
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip any any
+!
+interface GigabitEthernet0/0.10
+ ip access-group MERGER-SECURITY out
+!
+end
+write memory
+!
+! Verification:
+! show ip interface brief
+! show ip route
+! show access-lists MERGER-SECURITY
+! show ip interface GigabitEthernet0/0.10
+!
+! Note: This is a one-way traffic filter. It is not an IPsec VPN.

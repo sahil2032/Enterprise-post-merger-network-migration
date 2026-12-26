@@ -1,0 +1,31 @@
+! ISP-Router - sanitized Packet Tracer configuration reference
+! HQ-facing WAN: 203.0.113.2/30
+! Branch-facing WAN: 198.51.100.1/30
+!
+enable
+configure terminal
+hostname ISP-Router
+!
+interface GigabitEthernet0/0
+ description WAN to HQ-Router G0/1
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description WAN to Branch-Router G0/1
+ ip address 198.51.100.1 255.255.255.252
+ no shutdown
+!
+ip route 192.168.10.0 255.255.255.0 203.0.113.1
+ip route 192.168.20.0 255.255.255.0 203.0.113.1
+ip route 192.168.30.0 255.255.255.0 198.51.100.2
+ip route 192.168.40.0 255.255.255.0 198.51.100.2
+!
+end
+write memory
+!
+! Verification:
+! show ip interface brief
+! show ip route
+! ping 203.0.113.1
+! ping 198.51.100.2
