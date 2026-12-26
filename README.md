@@ -1,0 +1,1 @@
+Simulated enterprise post-merger network migration using Cisco Packet Tracer. Implements VLAN segmentation, Router-on-a-Stick inter-VLAN routing, static routing, WAN connectivity, and extended ACLs to demonstrate secure communication between HQ and Branch offices.
